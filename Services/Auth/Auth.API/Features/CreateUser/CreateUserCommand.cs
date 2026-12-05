@@ -19,7 +19,9 @@ public class CreateUserCommand : ICreateUserInfo
     public required string? CompanyName { get; init; }
     public required string? Position { get; init; }
     public required string? Affiliation { get; init; }
-    public required IReadOnlyList<IUserRole> UserRoles { get; init; } = [];
+    public required IReadOnlyList<UserRoleDto> UserRoles { get; init; } = [];
+
+    IReadOnlyList<IUserRole> ICreateUserInfo.UserRoles => UserRoles;
 }
 
 
