@@ -2,7 +2,6 @@
 using Auth.Domain.Users.Events;
 using Blocks.AspNetCore.Extensions;
 using EmailService.Contract;
-using FastEndpoints;
 using Flurl;
 using Microsoft.Extensions.Options;
 

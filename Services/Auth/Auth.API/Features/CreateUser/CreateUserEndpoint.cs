@@ -2,7 +2,6 @@
 using Auth.Domain.Users;
 using Auth.Domain.Users.Events;
 using Blocks.Exceptions;
-using FastEndpoints;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 

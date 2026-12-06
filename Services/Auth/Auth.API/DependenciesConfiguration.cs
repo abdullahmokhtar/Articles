@@ -2,8 +2,8 @@
 using Auth.Domain.Roles;
 using Auth.Domain.Users;
 using Auth.Persistence.Data;
+using Blocks.Core;
 using EmailService.Smtp;
-using FastEndpoints;
 using FastEndpoints.Swagger;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
@@ -14,6 +14,7 @@ public static class DependenciesConfiguration
 {
     public static IServiceCollection ConfigureApiOptions(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddAndValidationOptions<JWTOptions>(configuration);
         return services;
     }
 
