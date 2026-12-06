@@ -19,4 +19,18 @@ public static class Extensions
         }
         return uriBuilder.Uri.AbsoluteUri;
     }
+
+    public static string GetLocalIpAddress(this HttpContext context)
+    {
+        var forwardedForHeader = context.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+        if (!string.IsNullOrEmpty(forwardedForHeader))
+        {
+            var ipAddresses = forwardedForHeader.Split(',');
+            if (ipAddresses.Length > 0)
+            {
+                return ipAddresses[0].Trim();
+            }
+        }
+        return context.Connection.RemoteIpAddress?.ToString() ?? "Unknown";
+    }
 }

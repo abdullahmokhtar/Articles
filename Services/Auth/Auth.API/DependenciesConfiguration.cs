@@ -22,8 +22,6 @@ public static class DependenciesConfiguration
     {
         services.AddFastEndpoints()
             .SwaggerDocument()
-            .AddEndpointsApiExplorer()
-            .AddSwaggerGen()
             .AddJwtAuthentication(configuration)
             .AddJwtIdentity(configuration)
             .AddAuthorization();

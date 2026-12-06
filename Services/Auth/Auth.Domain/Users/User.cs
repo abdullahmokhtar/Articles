@@ -25,4 +25,8 @@ public partial class User : IdentityUser<int>, IEntity
     private List<UserRole> _userRoles = new();
 
     public IReadOnlyList<UserRole> UserRoles => _userRoles.AsReadOnly();
+
+    private List<RefreshToken> _refreshTokens = new();
+
+    public IReadOnlyList<RefreshToken> RefreshTokens => _refreshTokens.AsReadOnly();
 }

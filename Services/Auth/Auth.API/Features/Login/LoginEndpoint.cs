@@ -1,17 +1,16 @@
-﻿using Articles.Security;
+﻿using Auth.Application;
 using Auth.Domain.Users;
+using Blocks.AspNetCore.Extensions;
 using Blocks.Exceptions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Text;
 
 namespace Auth.API.Features.Login;
 
+[AllowAnonymous]
 [HttpPost("login")]
-public class LoginEndpoint(UserManager<User> userManager, SignInManager<User> signInManager, IOptions<JWTOptions> jwtOptions) : Endpoint<LoginCommand, LoginResponse>
+public class LoginEndpoint(UserManager<User> userManager, SignInManager<User> signInManager, TokenFactory tokenFactory) : Endpoint<LoginCommand, LoginResponse>
 {
     public override async Task HandleAsync(LoginCommand req, CancellationToken ct)
     {
@@ -27,40 +26,13 @@ public class LoginEndpoint(UserManager<User> userManager, SignInManager<User> si
 
         var userRoles = await userManager.GetRolesAsync(user);
 
-        var token = GenerateJwtToken(user.Id.ToString(), user.FullName, user.Email!, userRoles, Array.Empty<Claim>());
+        var token = tokenFactory.GenerateJwtToken(user.Id.ToString(), user.FullName, user.Email!, userRoles, Array.Empty<Claim>());
 
-        return new LoginResponse(user.Email!, token, string.Empty);
-    }
+        var refreshToken = tokenFactory.GenerateRefreshToken(HttpContext.GetLocalIpAddress());
+        user.AddRefreshToken(refreshToken);
 
-    private string GenerateJwtToken(string userId, string fullName, string email, IEnumerable<string> roles, IEnumerable<Claim> additionalClaims)
-    {
-        var claims = new[]
-        {
-            new Claim(JwtRegisteredClaimNames.Sub, userId),
-            new Claim(JwtRegisteredClaimNames.Email, email),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new Claim(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64),
+        await userManager.UpdateAsync(user);
 
-            new Claim(ClaimTypes.NameIdentifier, userId),
-            new Claim(ClaimTypes.Name, fullName),
-            new Claim(ClaimTypes.Email, email),
-        }.Concat(roles.Select(role => new Claim(ClaimTypes.Role, role)))
-         .Concat(additionalClaims);
-
-        var jwtSettings = jwtOptions.Value;
-
-        var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret));
-        var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
-
-        var token = new JwtSecurityToken(
-            issuer: jwtSettings.Issuer,
-            audience: jwtSettings.Audience,
-            notBefore: DateTime.UtcNow,
-            expires: jwtSettings.Expiration,
-            claims: claims,
-            signingCredentials: credentials
-        );
-
-        return new JwtSecurityTokenHandler().WriteToken(token);
+        await Send.OkAsync(new LoginResponse(user.Email!, token, refreshToken.Token), ct);
     }
 }
