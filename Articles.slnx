@@ -25,6 +25,11 @@
     <Project Path="Services/Auth/Auth.Domain/Auth.Domain.csproj" Id="3b761b22-7ab2-4538-8a4b-49ad803af172" />
     <Project Path="Services/Auth/Auth.Persistence/Auth.Persistence.csproj" Id="de35d790-4ec7-4a2a-85c8-55bb53fd75ed" />
   </Folder>
+  <Folder Name="/Services/Journals/">
+    <Project Path="Services/Journals/Journals.Api/Journals.Api.csproj" Id="0c1968c0-854e-4bc0-9d33-29da33c5d1d0" />
+    <Project Path="Services/Journals/Journals.Domain/Journals.Domain.csproj" Id="850cd8f9-f8e9-4934-bad0-de3667c4fa1a" />
+    <Project Path="Services/Journals/Journals.Persistence/Journals.Persistence.csproj" Id="a3238863-d74a-4d88-8456-cca70416388c" />
+  </Folder>
   <Folder Name="/Services/Submission/">
     <Project Path="D:/Articles/Services/Submission/Submission.API/Submission.API.csproj" />
     <Project Path="D:/Articles/Services/Submission/Submission.Application/Submission.Application.csproj" />

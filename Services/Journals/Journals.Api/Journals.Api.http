@@ -1,0 +1,11 @@
+@Journals.Api_HostAddress = http://localhost:5045
+
+GET {{Journals.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Journals.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
