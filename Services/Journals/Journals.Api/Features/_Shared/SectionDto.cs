@@ -1,0 +1,12 @@
+﻿using Mapster;
+
+namespace Journals.Api.Features._Shared;
+
+public record SectionDto(
+        int Id,
+        string Name,
+        string Description)
+{
+    [AdaptIgnore]
+    public List<EditorDto> Editors { get; set; } = default!;
+}

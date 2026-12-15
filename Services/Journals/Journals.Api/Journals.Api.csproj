@@ -11,12 +11,17 @@
 
   <ItemGroup>
     <PackageReference Include="FastEndpoints.Swagger" Version="9.0.0" />
+    <PackageReference Include="MassTransit" Version="9.3.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.24.2-preview.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\BuildingBlocks\Articles.Abstractions\Articles.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Articles.Integration.Contracts\Articles.Integration.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Blocks.Core\Blocks.Core.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Blocks.Exceptions\Blocks.Exceptions.csproj" />
+    <ProjectReference Include="..\Journals.Persistence\Journals.Persistence.csproj" />
   </ItemGroup>
 
 </Project>
