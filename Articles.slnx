@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/BuildingBlocks/">
     <Project Path="BuildingBlocks/Articles.Abstractions/Articles.Abstractions.csproj" Id="a0ab74fd-6dcc-41a1-a902-2f06981e89a1" />
+    <Project Path="BuildingBlocks/Articles.Grpc.Contracts/Articles.Grpc.Contracts.csproj" Id="ce7ab40c-8059-403b-b785-22b7dfd51346" />
     <Project Path="BuildingBlocks/Articles.Integration.Contracts/Articles.Integration.Contracts.csproj" Id="8ec89850-db88-4a67-92e3-f306e796c2d5" />
     <Project Path="BuildingBlocks/Articles.Security/Articles.Security.csproj" Id="700b0ef7-366e-44fe-a916-62f6f9959113" />
     <Project Path="BuildingBlocks/Blocks.AspNetCore/Blocks.AspNetCore.csproj" Id="d37b94fc-c397-4aef-b13c-0bfc85d5c23f" />
