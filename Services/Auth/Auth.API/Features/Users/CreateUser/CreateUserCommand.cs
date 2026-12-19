@@ -1,9 +1,9 @@
 ﻿using Articles.Abstractions.Enums;
 using Auth.Domain.Users;
 
-namespace Auth.API.Features.CreateUser;
+namespace Auth.API.Features.Users.CreateUser;
 
-public class CreateUserCommand : ICreateUserInfo
+public class CreateUserCommand : IUserCreationInfo
 {
     public required string Email { get; init; }
     public required string FirstName { get; init; }
@@ -20,7 +20,7 @@ public class CreateUserCommand : ICreateUserInfo
     public required string? Affiliation { get; init; }
     public required IReadOnlyList<UserRoleDto> UserRoles { get; init; } = [];
 
-    IReadOnlyList<IUserRole> ICreateUserInfo.UserRoles => UserRoles;
+    IReadOnlyList<IUserRole> IUserCreationInfo.UserRoles => UserRoles;
 }
 
 

@@ -5,7 +5,7 @@ using EmailService.Contract;
 using Flurl;
 using Microsoft.Extensions.Options;
 
-namespace Auth.API.Features.CreateUser;
+namespace Auth.API.Features.Users.CreateUser;
 
 public class SendConfirmationEmailOnUserCreatedHandler(IEmailService emailService, IHttpContextAccessor httpContextAccessor, IOptions<EmailOptions> emailOptions) : IEventHandler<UserCreated>
 {
@@ -26,9 +26,9 @@ public class SendConfirmationEmailOnUserCreatedHandler(IEmailService emailServic
 
         return new EmailMessage(
             "Your Account Has Been Created - Set Your Password",
-            new Content(ContentType.HTML, string.Format(ConfirmationEmail, user.FullName, resetLink)),
+            new Content(ContentType.HTML, string.Format(ConfirmationEmail, user.Person.FullName, resetLink)),
             new EmailAddress("Articles", fromEmailAddress),
-            [new EmailAddress(user.FullName, user.Email!)]
+            [new EmailAddress(user.Person.FullName, user.Email!)]
             );
     }
 }

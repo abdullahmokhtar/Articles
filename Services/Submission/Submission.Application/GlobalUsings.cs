@@ -5,7 +5,7 @@ global using MediatR;
 global using Submission.Domain.Entities;
 global using Submission.Persistence.Repositories;
 
-global using AssetTypeDefinationRepository = Blocks.EntityFramework.CashedRepository<
+global using AssetTypeDefinationRepository = Blocks.EntityFrameworkCore.CashedRepository<
     Submission.Persistence.Data.SubmissionDbContext,
     Submission.Domain.Entities.AssetTypeDefination,
     Articles.Abstractions.Enums.AssetType>;

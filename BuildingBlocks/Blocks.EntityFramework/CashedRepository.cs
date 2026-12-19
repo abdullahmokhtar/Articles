@@ -3,7 +3,7 @@ using Blocks.Domain.Enities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 
-namespace Blocks.EntityFramework;
+namespace Blocks.EntityFrameworkCore;
 
 public class CashedRepository<TDbContext, TEntity, TId>(TDbContext dbContext, IMemoryCache cache)
     where TDbContext : DbContext

@@ -1,4 +1,4 @@
-﻿namespace Auth.API.Features.CreateUser;
+﻿namespace Auth.API.Features.Users.CreateUser;
 
 public class CreateUserValidator : Validator<CreateUserCommand>
 {

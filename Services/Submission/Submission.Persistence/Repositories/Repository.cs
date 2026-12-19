@@ -1,5 +1,5 @@
 ﻿using Blocks.Domain.Enities;
-using Blocks.EntityFramework;
+using Blocks.EntityFrameworkCore;
 using Submission.Persistence.Data;
 
 namespace Submission.Persistence.Repositories;

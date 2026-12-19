@@ -1,7 +1,7 @@
 ﻿using Blocks.Domain.Enities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Blocks.EntityFramework;
+namespace Blocks.EntityFrameworkCore;
 
 public interface IRepository<TEntity> where TEntity : IEntity
 {
