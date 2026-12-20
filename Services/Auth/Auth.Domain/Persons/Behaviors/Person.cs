@@ -1,5 +1,6 @@
 ﻿using Articles.Abstractions;
 using Auth.Domain.Persons.ValueObjects;
+using Auth.Domain.Users;
 
 namespace Auth.Domain.Persons;
 
@@ -19,5 +20,11 @@ public partial class Person
         };
 
         return person;
+    }
+
+    public void AssignUser(User user)
+    {
+        this.UserId = user.Id;
+        this.Email.NormailzedEmail = user.NormalizedEmail!;
     }
 }
