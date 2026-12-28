@@ -1,23 +1,28 @@
+using FastEndpoints;
+using FastEndpoints.Swagger;
+using Journals.Api;
+using Journals.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.ConfigureApiOptions(builder.Configuration);
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+#region Add Services
+builder.Services
+    .AddApiServices(builder.Configuration)
+    .AddPersistenceServices(builder.Configuration);
+#endregion
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+#region Use
 
-app.UseHttpsRedirection();
+app
+    .UseHttpsRedirection()
+    .UseRouting()
+    .UseFastEndpoints()
+    .UseSwaggerGen();
 
-app.UseAuthorization();
-
-app.MapControllers();
+#endregion
 
 app.Run();
