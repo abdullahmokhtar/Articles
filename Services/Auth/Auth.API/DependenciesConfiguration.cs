@@ -1,6 +1,5 @@
 ﻿using Articles.Security;
 using Auth.API.Features.Persons;
-using Auth.Domain.Roles;
 using Auth.Domain.Users;
 using Auth.Persistence.Data;
 using Blocks.Core;
@@ -50,7 +49,7 @@ public static class DependenciesConfiguration
             options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
             options.Lockout.MaxFailedAccessAttempts = 5;
         })
-            .AddRoles<Role>()
+            .AddRoles<Domain.Roles.Role>()
             .AddEntityFrameworkStores<AuthDbContext>()
             .AddSignInManager<SignInManager<User>>()
             .AddDefaultTokenProviders();

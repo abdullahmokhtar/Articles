@@ -1,4 +1,4 @@
-﻿using Articles.Abstractions.Enums;
+﻿using Articles.Security;
 using Auth.Domain.Persons;
 using Auth.Domain.Users;
 using Auth.Domain.Users.Events;
@@ -17,7 +17,7 @@ public class CreateUserEndpoint(PersonRepository personRepository, AuthDbContext
     public override async Task HandleAsync(CreateUserCommand req, CancellationToken ct)
     {
         var person = await personRepository.GetByEmailAsync(req.Email, ct);
-        if(person?.User is not null)
+        if (person?.User is not null)
             throw new BadRequestException($"User with email {req.Email} already exists.");
 
         await using var transaction = await dbContext.Database.BeginTransactionAsync(ct);
