@@ -25,7 +25,7 @@ public class PersonEntityConfiguration : EntityConfiguration<Person>
 
         builder.Property(e => e.UserId).IsRequired(false);
 
-        builder.ComplexProperty(e => e.EmailAddress, builder =>
+        builder.ComplexProperty(e => e.Email, builder =>
         {
             builder.Property(n => n.Value)
             .HasColumnName(builder.Metadata.PropertyInfo!.Name)

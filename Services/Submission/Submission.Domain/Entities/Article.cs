@@ -7,6 +7,8 @@ public partial class Article : Entity
     public required ArticleType Type { get; set; }
     public ArticleStage Stage { get; internal set; }
     public int JournalId { get; init; }
+    public int SubmittedById { get; set; }
+    public DateTime SubmittedOn { get; set; }
     public required Journal Journal { get; init; }
 
     private List<Asset> _assets = new();

@@ -6,7 +6,7 @@ namespace Submission.Application.Features.CreateArticle;
 
 public record CreateAtricleCommand(int JournalId, string Title, string Scope, ArticleType ArticleType) : ArticleCommand
 {
-    public override ArticleActionType ActionType => ArticleActionType.Create;
+    public override ArticleActionType ActionType => ArticleActionType.CreateArticle;
 }
 
 public class CreateAtricleCommandValidator : AbstractValidator<CreateAtricleCommand>

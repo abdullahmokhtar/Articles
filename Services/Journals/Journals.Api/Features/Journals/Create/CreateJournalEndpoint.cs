@@ -38,7 +38,7 @@ public class CreateJournalEndpoint(Repository<Journal> _journalsRepository, Repo
 
     private async Task CreateEditor(int userId, CancellationToken ct)
     {
-        var person = await _personService.GetPersonByUserIdAsync(new GetPersonbyUserIdRequest { UserId = userId },
+        var person = await _personService.GetPersonByUserIdAsync(new GetPersonByUserIdRequest { UserId = userId },
             new CallOptions(cancellationToken: ct));
         var editor = new Editor
         {

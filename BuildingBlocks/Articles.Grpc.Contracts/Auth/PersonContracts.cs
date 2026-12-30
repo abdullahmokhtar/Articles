@@ -41,7 +41,7 @@ public class ProfessionalProfile
 }
 
 [ProtoContract]
-public class GetPersonbyUserIdRequest
+public class GetPersonByUserIdRequest
 {
     [ProtoMember(1)]
     public int UserId { get; set; }
@@ -58,5 +58,5 @@ public class GetPersonResponse
 public interface IPersonService
 {
     [OperationContract]
-    ValueTask<GetPersonResponse> GetPersonByUserIdAsync(GetPersonbyUserIdRequest request, CallContext context = default);
+    ValueTask<GetPersonResponse> GetPersonByUserIdAsync(GetPersonByUserIdRequest request, CallContext context = default);
 }

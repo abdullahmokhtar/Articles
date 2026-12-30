@@ -35,7 +35,7 @@ public class Repository<TContext, TEntity>
 
     public virtual async Task<TEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => await Query().FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
-    public virtual async Task<TEntity> AddAsync(TEntity entity) => (await _entity.AddAsync(entity)).Entity;
+    public virtual async Task<TEntity> AddAsync(TEntity entity, CancellationToken cancellationToken = default) => (await _entity.AddAsync(entity, cancellationToken)).Entity;
 
     public virtual TEntity Update(TEntity entity) => _entity.Update(entity).Entity;
 

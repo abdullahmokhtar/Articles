@@ -8,7 +8,7 @@ namespace Auth.API.Features.Persons;
 
 public class PersonGrpcService(PersonRepository personRepository, GrpcTypeAdapterConfig typeAdapterConfig) : IPersonService
 {
-    public async ValueTask<GetPersonResponse> GetPersonByUserIdAsync(GetPersonbyUserIdRequest request, CallContext context = default)
+    public async ValueTask<GetPersonResponse> GetPersonByUserIdAsync(GetPersonByUserIdRequest request, CallContext context = default)
     {
         var person = Guard.NotFound(await personRepository.GetByUserIdAsync(request.UserId, context.CancellationToken));
 

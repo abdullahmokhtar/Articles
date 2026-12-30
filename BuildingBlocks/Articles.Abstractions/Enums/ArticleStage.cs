@@ -2,5 +2,7 @@
 
 public enum ArticleStage
 {
-    Created
+    Created,
+    Submitted,
+    Approved,
 }

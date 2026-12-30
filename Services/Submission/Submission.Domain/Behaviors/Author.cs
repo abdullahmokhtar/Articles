@@ -14,7 +14,7 @@ public partial class Author : Person
     {
         return new Author
         {
-            EmailAddress = EmailAddress.Create(email),
+            Email = EmailAddress.Create(email),
             FirstName = firstName,
             LastName = lastName,
             Title = title,
