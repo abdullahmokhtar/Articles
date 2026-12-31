@@ -1,6 +1,8 @@
 ﻿using Articles.Abstractions.Enums;
 using Blocks.EntityFrameworkCore;
+using Blocks.EntityFrameworkCore.Interceptors;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Submission.Domain.Entities;
@@ -15,8 +17,11 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-        services.AddDbContext<SubmissionDbContext>(options =>
+        services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
+
+        services.AddDbContext<SubmissionDbContext>((provider, options) =>
         {
+            options.AddInterceptors(provider.GetServices<ISaveChangesInterceptor>());
             options.UseSqlServer(connectionString);
         });
         services.AddScoped(typeof(Repository<>));

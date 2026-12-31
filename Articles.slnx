@@ -7,9 +7,10 @@
     <Project Path="BuildingBlocks/Blocks.AspNetCore/Blocks.AspNetCore.csproj" Id="d37b94fc-c397-4aef-b13c-0bfc85d5c23f" />
     <Project Path="BuildingBlocks/Blocks.Core/Blocks.Core.csproj" Id="e1618904-ee2e-4d7e-bfbe-f8fe12e63375" />
     <Project Path="BuildingBlocks/Blocks.Domain/Blocks.Domain.csproj" />
-    <Project Path="BuildingBlocks/Blocks.EntityFramework/Blocks.EntityFramework.csproj" Id="bf326d5d-1ed9-490a-9c63-85090c92ae5c" />
+    <Project Path="BuildingBlocks/Blocks.EntityFramework/Blocks.EntityFrameworkCore.csproj" Id="bf326d5d-1ed9-490a-9c63-85090c92ae5c" />
     <Project Path="BuildingBlocks/Blocks.Exceptions/Blocks.Exceptions.csproj" Id="7c02af5c-af5e-484f-bb4b-df2281f597ec" />
     <Project Path="BuildingBlocks/Blocks.MediatR/Blocks.MediatR.csproj" Id="785e183c-94bf-4c39-ba89-d9be1adcbb6e" />
+    <Project Path="BuildingBlocks/Blocks.Messaging/Blocks.Messaging.csproj" Id="7defd0df-2f80-4dec-8295-96cc425c5426" />
     <Project Path="BuildingBlocks/Blocks.Redis/Blocks.Redis.csproj" Id="a0945cce-32c9-435d-9b65-649fa0b55d0c" />
   </Folder>
   <Folder Name="/Modules/" />
@@ -32,6 +33,12 @@
     <Project Path="Services/Journals/Journals.Api/Journals.Api.csproj" Id="0c1968c0-854e-4bc0-9d33-29da33c5d1d0" />
     <Project Path="Services/Journals/Journals.Domain/Journals.Domain.csproj" Id="850cd8f9-f8e9-4934-bad0-de3667c4fa1a" />
     <Project Path="Services/Journals/Journals.Persistence/Journals.Persistence.csproj" Id="a3238863-d74a-4d88-8456-cca70416388c" />
+  </Folder>
+  <Folder Name="/Services/Review/">
+    <Project Path="Services/Review/Review.API/Review.API.csproj" Id="8652eea4-6ae0-4fdb-9335-b44e0bd32bb4" />
+    <Project Path="Services/Review/Review.Application/Review.Application.csproj" Id="28c7b3f4-abb7-428c-be13-08ae6ee2583c" />
+    <Project Path="Services/Review/Review.Domain/Review.Domain.csproj" Id="3086fce7-a890-4e21-9fe6-2f8e04aa5425" />
+    <Project Path="Services/Review/Review.Persistence/Review.Persistence.csproj" Id="3ea6218c-3a2a-4127-9755-19bed46e17b8" />
   </Folder>
   <Folder Name="/Services/Submission/">
     <Project Path="D:/Articles/Services/Submission/Submission.API/Submission.API.csproj" />

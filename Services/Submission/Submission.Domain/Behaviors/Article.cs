@@ -1,6 +1,7 @@
 ﻿using Articles.Abstractions;
 using Blocks.Domain;
 using Submission.Domain.Enums;
+using Submission.Domain.Events;
 
 namespace Submission.Domain.Entities;
 
@@ -50,6 +51,8 @@ public partial class Article
             Person = person,
             Role = UserRoleType.REVED,
         });
+
         SetStage(ArticleStage.Approved, action, stateMachinefactory);
+        AddDomainEvent(new ArticleApproved(this));
     }
 }

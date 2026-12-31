@@ -1,0 +1,11 @@
+@Review.API_HostAddress = http://localhost:5288
+
+GET {{Review.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Review.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
