@@ -31,7 +31,7 @@ public static class DependencyInjection
             .AddEndpointsApiExplorer()
             .AddSwaggerDocument()
             .AddJwtAuthentication(configuration)
-            .AddMapster()
+            .AddMapsterConfigFromCurrentAssembly()
             .AddAuthorization();
 
         var grpcOptions = configuration.GetSectionByTypeName<GrpcServicesOptions>();
